@@ -1,0 +1,39 @@
+.tabelaContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tabelaElement {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabelaHeader {
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--azul-marinho);
+  border-bottom: 1px solid var(--g2-color);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.tabelaElement tbody tr {
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--g2-color);
+}
+
+.tabelaElement tbody tr:hover {
+  background-color: rgba(0, 74, 173, 0.03);
+}
+
+
+.tabelaElement th:last-child,
+.tabelaElement td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}

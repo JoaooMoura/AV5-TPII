@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Hospede {
+  id             Int                  @id @default(autoincrement())
+  nome           String
+  nomeSocial     String               @default("")
+  dataNascimento DateTime
+  dataCadastro   DateTime             @default(now())
+  titularId      Int?
+  titular        Hospede?             @relation("TitularDependentes", fields: [titularId], references: [id], onDelete: Restrict)
+  dependentes    Hospede[]            @relation("TitularDependentes")
+  endereco       Endereco?
+  telefones      Telefone[]
+  documentos     Documento[]
+  hospedagens    HospedagemHospede[]
+}
+
+model Endereco {
+  id           Int     @id @default(autoincrement())
+  rua          String
+  bairro       String
+  cidade       String
+  estado       String
+  pais         String
+  codigoPostal String
+  hospedeId    Int     @unique
+  hospede      Hospede @relation(fields: [hospedeId], references: [id], onDelete: Cascade)
+}
+
+model Telefone {
+  id        Int     @id @default(autoincrement())
+  ddd       String
+  numero    String
+  hospedeId Int
+  hospede   Hospede @relation(fields: [hospedeId], references: [id], onDelete: Cascade)
+}
+
+model Documento {
+  id            Int     @id @default(autoincrement())
+  numero        String
+  tipo          String
+  dataExpedicao DateTime
+  hospedeId     Int
+  hospede       Hospede @relation(fields: [hospedeId], references: [id], onDelete: Cascade)
+}
+
+model Acomodacao {
+  id            Int          @id @default(autoincrement())
+  nome          String
+  descricao     String
+  camaSolteiro  Int
+  camaCasal     Int
+  suite         Int
+  climatizacao  Boolean
+  garagem       Int
+  categoria     String
+  hospedagem    Hospedagem?
+}
+
+model Hospedagem {
+  id           Int                  @id @default(autoincrement())
+  dataEntrada  DateTime             @default(now())
+  acomodacaoId Int                  @unique
+  acomodacao   Acomodacao           @relation(fields: [acomodacaoId], references: [id], onDelete: Restrict)
+  hospedes     HospedagemHospede[]
+}
+
+model HospedagemHospede {
+  hospedagemId Int
+  hospedeId    Int                  @unique
+  hospedagem   Hospedagem           @relation(fields: [hospedagemId], references: [id], onDelete: Cascade)
+  hospede      Hospede              @relation(fields: [hospedeId], references: [id], onDelete: Restrict)
+
+  @@id([hospedagemId, hospedeId])
+}
